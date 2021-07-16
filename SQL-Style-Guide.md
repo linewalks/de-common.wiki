@@ -9,7 +9,20 @@
 Format
 * SELECT, FROM, JOIN 등은 한 줄에 단독으로 존재한다.
 * 한 줄에는 하나의 컬럼, 하나의 조건만 들어가게 작성한다.
+  * AND, OR, 쉼표(,)는 줄의 마지막에 쓴다.
 
 ```SQL
-Don't
+-- Do
 SELECT
+  subject_id,
+  hadm_id
+FROM
+  mimiciii.admissions a
+JOIN
+  mimiciii.patients p
+ON
+  a.subject_id = p.subject_id
+WHERE
+  gender = 'F' AND
+  dob > '2100-01-01'
+```
