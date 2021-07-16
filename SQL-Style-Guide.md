@@ -14,8 +14,8 @@ Format
 ```SQL
 -- Do
 SELECT
-  subject_id,
-  hadm_id
+  a.subject_id,
+  a.hadm_id
 FROM
   mimiciii.admissions a
 JOIN
