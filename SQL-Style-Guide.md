@@ -37,8 +37,18 @@ WHERE
 SELECT
   *
 FROM
-  tableA,
-  tableB
+  table_a,
+  table_b
 WHERE
-  tableA.id = tableB.id
+  table_a.id = table_b.id
+
+-- Don't
+SELECT
+  *
+FROM
+  table_a
+JOIN 
+  table_b
+ON
+  table_a.id = table_b.id
 ```
