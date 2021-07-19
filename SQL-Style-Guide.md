@@ -5,6 +5,9 @@
   * SELECT, FROM, WHERE, AS, COUNT, SUM 등
 * 테이블, 컬럼, 변수 이름은 snake_case로 작성한다.
   * 외부 제공 테이블의 경우는 예외가 있을 수 있음
+* Subquery는 지양한다.
+  * 되도록이면 Common Table Expression(CTE) 사용
+
 
 ## Format
 * SELECT, FROM, JOIN 등은 한 줄에 단독으로 존재한다.
