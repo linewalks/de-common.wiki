@@ -52,3 +52,41 @@ JOIN
 ON
   table_a.id = table_b.id
 ```
+
+## 괄호
+
+* 괄호 안의 내용이 여러 줄일 때
+  * 여는 괄호 후엔 줄 바꿈
+  * 닫히는 괄호 전에 줄 바꿈
+  * 괄호 안의 내용은 한 단계 들여씀
+
+```SQL
+-- Do
+WITH sample AS (
+  SELECT
+    client_id,
+  FROM
+    main_summary
+  WHERE
+    sample_id = '42'
+)
+
+-- Don't (닫히는 괄호 위치)
+WITH sample AS (
+  SELECT
+    client_id,
+  FROM
+    main_summary
+  WHERE
+    sample_id = '42')
+
+-- Don't (들여쓰기 안함)
+WITH sample AS (
+SELECT
+  client_id,
+FROM
+  main_summary
+WHERE
+  sample_id = '42'
+)
+```
