@@ -6,7 +6,7 @@
 * 테이블, 컬럼, 변수 이름은 snake_case로 작성한다.
   * 외부 제공 테이블의 경우는 예외가 있을 수 있음
 
-Format
+## Format
 * SELECT, FROM, JOIN 등은 한 줄에 단독으로 존재한다.
 * 한 줄에는 하나의 컬럼, 하나의 조건만 들어가게 작성한다.
   * AND, OR, 쉼표(,)는 줄의 마지막에 쓴다.
@@ -18,11 +18,27 @@ SELECT
   a.hadm_id
 FROM
   mimiciii.admissions a
-JOIN
+LEFT JOIN
   mimiciii.patients p
 ON
   a.subject_id = p.subject_id
 WHERE
   gender = 'F' AND
   dob > '2100-01-01'
+```
+
+## Join
+* Join 타입을 명시한다.
+  * Default Join은 DBMS에 따라 달라질 수 있기 때문
+* Implicit Join(암시적 조인을 사용하지 않는다)
+
+```SQL
+-- Don't
+SELECT
+  *
+FROM
+  tableA,
+  tableB
+WHERE
+  tableA.id = tableB.id
 ```
