@@ -28,6 +28,16 @@ ON
 WHERE
   gender = 'F' AND
   dob > '2100-01-01'
+
+-- Don't (줄이 쉼표, AND로 시작)
+SELECT
+  subject_id
+  , a.hadm_id
+FROM
+  mimiciii.patients p
+WHERE
+  gender = 'F'
+  AND dob > '2100-01-01'
 ```
 
 ## Join
