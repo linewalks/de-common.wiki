@@ -46,7 +46,7 @@ WHERE
 * Implicit Join(암시적 조인을 사용하지 않는다)
 
 ```SQL
--- Don't
+-- Don't (Implicit Join 사용 'from a, b')
 SELECT
   *
 FROM
@@ -55,7 +55,7 @@ FROM
 WHERE
   table_a.id = table_b.id
 
--- Don't
+-- Don't (JOIN 타입 명시x)
 SELECT
   *
 FROM
