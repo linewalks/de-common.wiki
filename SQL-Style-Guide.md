@@ -12,6 +12,9 @@ FROM
     some_table
 ```
 
+#### AND (+, -) 
+전체 투표
+
 
 
 ## Basic
@@ -47,8 +50,31 @@ FROM
     a.subject_id = d.subject_id AND 
     a.hadm_id = d.hadm_id
 WHERE
+  1.
+  de.drug_exposure_start_date <= (
+    de.drug_exposure_end_date +
+    de.drug_exposure_start_date
+  ) AND
+  2.
+  AND de.drug_exposure_start_date <= (
+    de.drug_exposure_end_date
+    + de.drug_exposure_start_date
+  )
+
+  a = 1
+  AND b = 1
+  AND c = 1
+  AND d = 1
+
+  (
+  visit_end_date - visit_start_date).days > (visit_end_date - birth_date).days
   gender = 'F' AND
-  dob > '2100-01-01'
+  (
+    dob > '2100-01-01' OR
+    aaasd = 123 OR
+    asdpo = 111
+  ) AND 
+  bbb = 1112
 
 -- Don't (줄이 쉼표, AND로 시작)
 SELECT
