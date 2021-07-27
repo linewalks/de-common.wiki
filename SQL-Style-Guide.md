@@ -37,10 +37,15 @@ SELECT
   a.hadm_id
 FROM
   mimiciii.admissions a
-LEFT JOIN
-  mimiciii.patients p
-ON
-  a.subject_id = p.subject_id
+  LEFT JOIN
+    mimiciii.patients p
+  ON
+    a.subject_id = p.subject_id
+  LEFT JOIN
+    mimiciii.prescriptions d
+  ON
+    a.subject_id = d.subject_id AND 
+    a.hadm_id = d.hadm_id
 WHERE
   gender = 'F' AND
   dob > '2100-01-01'
