@@ -1,22 +1,8 @@
 ## TODO
 #### Case 예시
 
-```sql
-SELECT
-    CASE 
-        WHEN a = 1 THEN 1
-        WHEN a = 2 THEN 2
-        ELSE 123
-    END AS some_col
-FROM
-    some_table
-```
-
 #### AND (+, -) 
 전체 투표
-
-
-##### CTE do 예시
 
 
 ## Basic
@@ -32,6 +18,8 @@ FROM
 
 ## Format
 * SELECT, FROM, JOIN 등은 한 줄에 단독으로 존재한다.
+* JOIN과 ON은 FROM절 안으로 들여쓴다.
+  * SELECT 구문이 실행되는 대상 테이블이 FROM + JOIN 전체 대상임.
 * 한 줄에는 하나의 컬럼, 하나의 조건만 들어가게 작성한다.
   * AND, OR, 
   * 쉼표(,)는 줄의 마지막에 쓴다.
@@ -39,55 +27,46 @@ FROM
 ```SQL
 -- Do
 SELECT
-  a.subject_id,
-  a.hadm_id
+    a.subject_id,
+    a.hadm_id
 FROM
-  mimiciii.admissions a
-  LEFT JOIN
-    mimiciii.patients p
-  ON
-    a.subject_id = p.subject_id
-  LEFT JOIN
-    mimiciii.prescriptions d
-  ON
-    a.subject_id = d.subject_id AND 
-    a.hadm_id = d.hadm_id
+    mimiciii.admissions a
+    LEFT JOIN
+        mimiciii.patients p
+    ON
+        a.subject_id = p.subject_id
+    LEFT JOIN
+        mimiciii.prescriptions d
+    ON
+        a.subject_id = d.subject_id AND 
+        a.hadm_id = d.hadm_id
 WHERE
-  1.
-  de.drug_exposure_start_date <= (
-    de.drug_exposure_end_date +
-    de.drug_exposure_start_date
-  ) AND
-  2.
-  AND de.drug_exposure_start_date <= (
-    de.drug_exposure_end_date
-    + de.drug_exposure_start_date
-  )
-
-  a = 1
-  AND b = 1
-  AND c = 1
-  AND d = 1
-
-  (
-  visit_end_date - visit_start_date).days > (visit_end_date - birth_date).days
-  gender = 'F' AND
-  (
-    dob > '2100-01-01' OR
-    aaasd = 123 OR
-    asdpo = 111
-  ) AND 
-  bbb = 1112
+    a.admittime + INTERVAL '1 day' > d.startdate AND
+    gender = 'F' AND    
+    dob > '2100-01-01'
 
 -- Don't (줄이 쉼표, AND로 시작)
 SELECT
-  subject_id
-  , a.hadm_id
+    subject_id
+    , a.hadm_id
 FROM
-  mimiciii.patients p
+    mimiciii.patients p
 WHERE
-  gender = 'F'
-  AND dob > '2100-01-01'
+    gender = 'F'
+    AND dob > '2100-01-01'
+```
+
+#### Case문 예시
+
+```SQL
+SELECT
+    CASE 
+        WHEN a = 1 THEN 1
+        WHEN a = 2 THEN 2
+        ELSE 123
+    END AS some_col
+FROM
+    some_table
 ```
 
 ## Join
@@ -98,22 +77,22 @@ WHERE
 ```SQL
 -- Don't (Implicit Join 사용 'from a, b')
 SELECT
-  *
+    *
 FROM
-  table_a,
-  table_b
+    table_a,
+    table_b
 WHERE
-  table_a.id = table_b.id
+    table_a.id = table_b.id
 
 -- Don't (JOIN 타입 명시x)
 SELECT
-  *
+    *
 FROM
-  table_a
+    table_a
 JOIN 
-  table_b
-ON
-  table_a.id = table_b.id
+    table_b
+    ON
+        table_a.id = table_b.id
 ```
 
 ## 괄호
@@ -126,30 +105,38 @@ ON
 ```SQL
 -- Do
 WITH sample AS (
-  SELECT
-    client_id,
-  FROM
-    main_summary
-  WHERE
-    sample_id = '42'
+    SELECT
+        client_id
+    FROM
+        main_summary
+    WHERE
+        sample_id =42
+),
+sample2 AS (
+    SELECT
+        client_id
+    FROM
+        main_summary
+    WHERE
+        sample_id = 43
 )
 
 -- Don't (닫히는 괄호 위치)
 WITH sample AS (
-  SELECT
-    client_id,
-  FROM
-    main_summary
-  WHERE
-    sample_id = '42')
+    SELECT
+        client_id
+    FROM
+        main_summary
+    WHERE
+        sample_id = 42)
 
 -- Don't (들여쓰기 안함)
 WITH sample AS (
 SELECT
-  client_id,
+    client_id,
 FROM
-  main_summary
+    main_summary
 WHERE
-  sample_id = '42'
+    sample_id = 42
 )
 ```
