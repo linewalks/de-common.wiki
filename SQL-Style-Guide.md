@@ -1,3 +1,19 @@
+## TODO
+#### Case 예시
+
+```sql
+SELECT
+    CASE 
+        WHEN a = 1 THEN 1
+        WHEN a = 2 THEN 2
+        ELSE 123
+    END AS some_col
+FROM
+    some_table
+```
+
+
+
 ## Basic
 
 * 들여쓰기는 4칸으로 한다.
