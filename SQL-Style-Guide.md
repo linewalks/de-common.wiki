@@ -1,6 +1,6 @@
 ## Basic
 
-* 들여쓰기는 2칸으로 한다.
+* 들여쓰기는 4칸으로 한다.
 * SQL 구문, 내장 함수, 예약어 등은 대문자로 작성한다.
   * SELECT, FROM, WHERE, AS, COUNT, SUM 등
 * 테이블, 컬럼, 변수 이름은 snake_case로 작성한다.
