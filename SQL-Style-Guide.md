@@ -93,6 +93,17 @@ JOIN
     table_b
     ON
         table_a.id = table_b.id
+
+-- Do
+SELECT
+    *
+FROM
+    table_a
+INNER JOIN --join 타입 명시
+    table_b
+    ON
+        table_a.id = table_b.id
+
 ```
 
 ## 괄호
