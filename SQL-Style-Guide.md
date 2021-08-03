@@ -79,6 +79,17 @@ FROM
 * Implicit Join(암시적 조인을 사용하지 않는다)
 
 ```SQL
+
+-- Do
+SELECT
+    *
+FROM
+    table_a
+    INNER JOIN --join 타입 명시
+        table_b
+    ON
+        table_a.id = table_b.id
+
 -- Don't (Implicit Join 사용 'from a, b')
 SELECT
     *
@@ -97,17 +108,6 @@ FROM
         table_b
     ON
         table_a.id = table_b.id
-
--- Do
-SELECT
-    *
-FROM
-    table_a
-    INNER JOIN --join 타입 명시
-        table_b
-    ON
-        table_a.id = table_b.id
-
 ```
 
 ## 괄호
