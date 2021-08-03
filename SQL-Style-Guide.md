@@ -93,8 +93,8 @@ SELECT
     *
 FROM
     table_a
-JOIN 
-    table_b
+    JOIN
+        table_b
     ON
         table_a.id = table_b.id
 
@@ -103,8 +103,8 @@ SELECT
     *
 FROM
     table_a
-INNER JOIN --join 타입 명시
-    table_b
+    INNER JOIN --join 타입 명시
+        table_b
     ON
         table_a.id = table_b.id
 
