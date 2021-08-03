@@ -1,9 +1,3 @@
-## TODO
-#### Case 예시
-
-#### AND (+, -) 
-전체 투표
-
 
 ## Basic
 
@@ -21,8 +15,8 @@
 * JOIN과 ON은 FROM절 안으로 들여쓴다.
   * SELECT 구문이 실행되는 대상 테이블이 FROM + JOIN 전체 대상임.
 * 한 줄에는 하나의 컬럼, 하나의 조건만 들어가게 작성한다.
-  * AND, OR, 
   * 쉼표(,)는 줄의 마지막에 쓴다.
+  * AND, OR, +, - 등의 연산자는 줄의 앞에 쓴다.
 
 ```SQL
 -- Do
@@ -38,14 +32,14 @@ FROM
     LEFT JOIN
         mimiciii.prescriptions d
     ON
-        a.subject_id = d.subject_id AND 
-        a.hadm_id = d.hadm_id
+        a.subject_id = d.subject_id
+        AND a.hadm_id = d.hadm_id
 WHERE
-    a.admittime + INTERVAL '1 day' > d.startdate AND
-    gender = 'F' AND    
-    dob > '2100-01-01'
+    a.admittime + INTERVAL '1 day' > d.startdate
+    AND gender = 'F'
+    AND dob > '2100-01-01'
 
--- Don't (줄이 쉼표, AND로 시작)
+-- Don't (줄이 쉼표로 시작)
 SELECT
     subject_id
     , a.hadm_id
@@ -54,6 +48,16 @@ FROM
 WHERE
     gender = 'F'
     AND dob > '2100-01-01'
+
+-- Don't (줄이 AND로 끝남)
+SELECT
+    subject_id,
+    a.hadm_id
+FROM
+    mimiciii.patients p
+WHERE
+    gender = 'F' AND
+    dob > '2100-01-01'
 ```
 
 #### Case문 예시
