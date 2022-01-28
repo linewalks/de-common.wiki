@@ -20,7 +20,8 @@ def get_cte_table() -> CTE:
   return person_id_table
 ```
 
-- 2개의 예시처럼 코드를 작성한 후, pytest를 사용해 "**SQLAlchemy로 작성된 코드가 정확히 원하는 SQL로 뽑히는지**" 알고 싶다면 코드를 수정해야 함
+- 2개의 예시처럼 코드를 작성한 후,<br>
+pytest를 사용해 "**SQLAlchemy로 작성된 코드가 정확히 원하는 SQL로 뽑히는지**" 알고 싶다면 코드를 수정해야 함
 
 ## Decision
 - 하나의 함수를 분리해 Query를 추출하는 함수를 따로 작성
